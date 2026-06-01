@@ -12,6 +12,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ProjectNotImplementedException.class)
     @ResponseStatus(HttpStatus.NOT_IMPLEMENTED)
     public ApiError handleNotImplemented(ProjectNotImplementedException exception) {
-        return new ApiError("Не реализованно", exception.getMessage());
+        return new ApiError("NOT IMPLEMENTED YET", exception.getMessage());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiError handleIllegalArgument(IllegalArgumentException exception) {
+        return new ApiError("INVALID_ARGUMENT", exception.getMessage());
     }
 }

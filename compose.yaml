@@ -3,8 +3,8 @@ services:
     image: mongo:8.2-noble
     container_name: order-analytics-mongodb
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${ORDER_ANALYTICS_MONGO_INITDB_ROOT_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${ORDER_ANALYTICS_MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_ROOT_USERNAME: ${ORDER_ANALYTICS_MONGO_INITDB_ROOT_USERNAME:-order_analytics}
+      MONGO_INITDB_ROOT_PASSWORD: ${ORDER_ANALYTICS_MONGO_INITDB_ROOT_PASSWORD:-order_analytics}
     ports:
       - "27017:27017"
     volumes:

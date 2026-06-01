@@ -30,6 +30,8 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
+    implementation 'tech.ytsaurus:ytsaurus-client:1.2.15'
+
 }
 
 tasks.named('test') {

@@ -1,54 +1,75 @@
 # OrderAnalytics
 
-Учебный мини-проект для знакомства с MongoDB и YTsaurus на примере ETL-сценария
-обработки синтетических заказов.
+Проектик пощупать YTsaurus и MongoDB
 
-## Будущий поток данных
+## Поток данных
 
 ```text
 Synthetic generator -> MongoDB orders -> YTsaurus raw
                                       -> YTsaurus processed/paid
                                       -> YTsaurus marts/revenue_by_category
-```
 
-MongoDB выступает оперативным источником заказов. YTsaurus будет хранить
-аналитические слои в static tables:
-
-```text
 /orders/raw
 /orders/processed/paid
 /orders/marts/revenue_by_category
 ```
 
-## Запуск каркаса
+## Гайд на запуск
+
+1. Поднять MongoDB: через докер
+
+2. Поднять локальный YTsaurus:
 
 ```bash
-docker compose up -d mongodb
-./gradlew bootRun
+mkdir -p ~/yt-local
+cd ~/yt-local
+curl -s https://raw.githubusercontent.com/ytsaurus/ytsaurus/main/yt/docker/local/run_local_cluster.sh \
+  > run_local_cluster.sh
+chmod +x run_local_cluster.sh
+./run_local_cluster.sh \
+  --rpc-proxy-count 1 \
+  --rpc-proxy-port 8002
 ```
 
-REST API уже зафиксирован, но пока намеренно возвращает `501 Not Implemented`:
+3. Запустить приложение
 
-```text
-POST /api/orders/generate
-POST /api/etl/runs
-GET  /api/etl/runs/{runId}
-GET  /api/marts/revenue-by-category
-```
+Панель YTsaurus на `http://localhost:8001`.
 
-Пример запроса:
+## REST API
 
+Сгенерировать и сохранить заказы (1-10000) в MongoDB:
 ```bash
 curl -i -X POST http://localhost:8080/api/orders/generate \
   -H 'Content-Type: application/json' \
-  -d '{"count":100}'
+  -d '{"count":100}' 
 ```
 
-## Этапы реализации
+Запустить ETL из MongoDB в YTsaurus:
+```bash
+curl -i -X POST http://localhost:8080/api/etl/runs
+```
 
-1. Реализовать MongoDB-адаптер для `OrderRepositoryPort`.
-2. Реализовать генератор синтетических заказов.
-3. Реализовать ETL-фильтрацию оплаченных заказов и агрегацию выручки.
-4. Поднять локальный YTsaurus.
-5. Реализовать YTsaurus-адаптер для `AnalyticsStoragePort`.
-6. Определить политику повторных запусков ETL и обновления витрины.
+Получить таблицу выручки по категориям:
+```bash
+curl -i http://localhost:8080/api/marts/revenue-by-category
+```
+
+
+# Картинки
+
+**Главная страница:**
+![MainPage.png](imagesForRm/MainPage.png)
+
+**Orders:**
+![ordersCatalog.png](imagesForRm/ordersCatalog.png)
+
+**OrdersTable:**
+![ordersRaw.png](imagesForRm/ordersRaw.png)
+
+![select.png](imagesForRm/select.png)
+
+**Paid:**
+![paid.png](imagesForRm/paid.png)
+
+**Revenue_by_category**
+![revenueByCategory.png](imagesForRm/revenueByCategory.png)

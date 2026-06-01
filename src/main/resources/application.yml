@@ -5,5 +5,5 @@ spring:
     uri: ${MONGODB_URI:mongodb://order_analytics:order_analytics@localhost:27017/order_analytics?authSource=admin}
     representation:
       uuid: standard
-
-kind: Application
+ytsaurus:
+  proxy: ${YT_PROXY:localhost:8000}

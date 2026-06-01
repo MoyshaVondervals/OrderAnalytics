@@ -1,7 +1,5 @@
 package org.moysha.orderanalytics.util;
 
-import aQute.bnd.annotation.headers.Category;
-import lombok.RequiredArgsConstructor;
 import org.moysha.orderanalytics.domain.Order;
 import org.moysha.orderanalytics.domain.enums.Categories;
 import org.moysha.orderanalytics.domain.enums.OrderStatus;
@@ -27,14 +25,15 @@ public class Generator {
     public Order generateOrder() {
         BigDecimal unitPrice = BigDecimal.valueOf(random.nextLong(100, 100001), 2);
         int quantity = random.nextInt(1, 6);
+        Categories category = getRandomItem(List.of(Categories.values()));
 
         return  Order.builder()
                 .orderId(UUID.randomUUID())
                 .customerId(UUID.randomUUID())
                 .createdAt(Instant.now())
                 .status(getRandomItem(List.of(OrderStatus.values())))
-                .category(getRandomItem(List.of(Categories.values())))
-                .productId(getRandomItem(List.of(Categories.values()))+ "-"+random.nextInt(Integer.MAX_VALUE))
+                .category(category)
+                .productId(category + "-" + random.nextInt(Integer.MAX_VALUE))
                 .quantity(quantity)
                 .unitPrice(unitPrice)
                 .totalAmount(unitPrice.multiply(new BigDecimal(quantity)))
